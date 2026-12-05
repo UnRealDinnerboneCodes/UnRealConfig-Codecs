@@ -14,9 +14,13 @@ public class ConfigCodecValue<T> extends ConfigValue<T> {
 
     private final Codec<T> codec;
 
-    public ConfigCodecValue(Provider provider, String id, @NotNull Codec<T> codec, T value) {
-        super(provider, id, value);
+    public ConfigCodecValue(Provider provider, String id, @NotNull Codec<T> codec, T value, String comment) {
+        super(provider, id, value, comment);
         this.codec = codec;
+    }
+
+    public ConfigCodecValue(Provider provider, String id, @NotNull Codec<T> codec, T value) {
+        this(provider, id, codec, value, null);
     }
 
     @Override
